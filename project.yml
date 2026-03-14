@@ -1,0 +1,59 @@
+name: WifiIPSwitcher
+options:
+  bundleIdPrefix: com.local
+  deploymentTarget:
+    macOS: "13.0"
+  xcodeVersion: "16"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_IDENTITY: "-"
+
+targets:
+  WifiIPSwitcher:
+    type: application
+    platform: macOS
+    deploymentTarget: "13.0"
+    sources:
+      - path: WiFiSwitcher
+        excludes:
+          - "*.entitlements"
+          - "Info.plist"
+    resources:
+      - WiFiSwitcher/Assets.xcassets
+    info:
+      path: WiFiSwitcher/Info.plist
+      properties:
+        LSUIElement: true
+        LSMinimumSystemVersion: "13.0"
+        NSLocationWhenInUseUsageDescription: "WiFiSwitcher 需要位置权限以读取当前 WiFi 名称（SSID），用于自动切换网络配置。"
+        NSLocationAlwaysAndWhenInUseUsageDescription: "WiFiSwitcher 需要位置权限以读取当前 WiFi 名称（SSID），用于自动切换网络配置。"
+        NSLocationAlwaysUsageDescription: "WiFiSwitcher 需要位置权限以读取当前 WiFi 名称（SSID），用于自动切换网络配置。"
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "13"
+    entitlements:
+      path: WiFiSwitcher/WiFiSwitcher.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.WifiIPSwitcher
+        INFOPLIST_FILE: WiFiSwitcher/Info.plist
+        CODE_SIGN_ENTITLEMENTS: WiFiSwitcher/WiFiSwitcher.entitlements
+        ENABLE_HARDENED_RUNTIME: NO
+        ENABLE_APP_SANDBOX: NO
+        SWIFT_VERSION: "5.9"
+    dependencies:
+      - framework: CoreWLAN.framework
+        embed: false
+      - framework: CoreLocation.framework
+        embed: false
+      - framework: UserNotifications.framework
+        embed: false
+      - framework: ServiceManagement.framework
+        embed: false
+      - framework: Security.framework
+        embed: false
